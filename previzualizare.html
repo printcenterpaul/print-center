@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vezi cum arată fotografia ta în ramă înainte de printare. Print Center Paul.">
+<title>Previzualizare foto | Print Center</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+
+<style>
+.preview-section {
+    padding: 55px 20px 80px;
+    background: #f5f7fb;
+    min-height: 75vh;
+}
+
+.preview-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.preview-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.preview-heading .eyebrow {
+    color: #2874e8;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.preview-heading h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 12px 0;
+    color: #14243b;
+}
+
+.preview-heading p {
+    color: #68778c;
+    max-width: 550px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.preview-panel {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px rgba(20,40,70,.06);
+}
+
+.panel-title {
+    font-size: 19px;
+    color: #14243b;
+    margin: 0 0 20px;
+}
+
+.upload-area {
+    border: 2px dashed #cbd6e5;
+    border-radius: 16px;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #f8faff;
+    transition: .2s;
+}
+
+.upload-area:hover {
+    border-color: #2874e8;
+    background: #f0f5ff;
+}
+
+.upload-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.upload-area strong {
+    display: block;
+    color: #243650;
+    margin-bottom: 7px;
+}
+
+.upload-area small {
+    color: #8491a4;
+}
+
+.upload-area input {
+    display: none;
+}
+
+.control-group {
+    margin-top: 24px;
+}
+
+.control-group label {
+    display: block;
+    font-weight: 650;
+    color: #263750;
+    margin-bottom: 10px;
+}
+
+.control-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: white;
+    font-size: 15px;
+    color: #25364e;
+}
+
+.option-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.option-btn {
+    border: 1px solid #dce3ed;
+    background: white;
+    border-radius: 11px;
+    padding: 14px 8px;
+    cursor: pointer;
+    color: #263750;
+    font-weight: 650;
+    transition: .2s;
+}
+
+.option-btn.active {
+    border: 2px solid #2874e8;
+    background: #eff5ff;
+    color: #1762d0;
+}
+
+.option-btn small {
+    display: block;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+.preview-stage {
+    background: #e9edf3;
+    border-radius: 16px;
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    overflow: hidden;
+}
+
+.photo-frame {
+    position: relative;
+    background: linear-gradient(135deg,#60452f,#b38b5d,#705038,#493522);
+    padding: 13px;
+    box-shadow: 0 18px 35px rgba(0,0,0,.24);
+    transition: width .3s;
+    width: min(100%, 300px);
+    box-sizing: border-box;
+}
+
+.photo-frame.size-10x15 {
+    aspect-ratio: 2 / 3;
+}
+
+.photo-frame.size-a4 {
+    aspect-ratio: 210 / 297;
+    width: min(100%, 340px);
+}
+
+.photo-mat {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    padding: 12px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-mat img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-mat img.visible {
+    display: block;
+}
+
+.photo-placeholder {
+    text-align: center;
+    color: #9aa6b5;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 15px;
+}
+
+.photo-placeholder span {
+    display: block;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.preview-info {
+    text-align: center;
+    margin-top: 20px;
+    color: #68778c;
+    font-size: 13px;
+}
+
+.price-box {
+    margin-top: 25px;
+    padding: 18px;
+    background: #f4f7fc;
+    border-radius: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-box span {
+    color: #68778c;
+    font-size: 14px;
+}
+
+.price-box strong {
+    font-size: 25px;
+    color: #1762d0;
+}
+
+.action-btn {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.whatsapp-btn {
+    background: #168d59;
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    background: #117447;
+}
+
+.remove-btn {
+    background: #f1f3f6;
+    color: #65748a;
+}
+
+.remove-btn:hover {
+    background: #e6eaf0;
+}
+
+.hint {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #8591a2;
+    text-align: center;
+}
+
+@media(max-width:750px) {
+    .preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-section {
+        padding: 35px 14px 55px;
+    }
+
+    .preview-panel {
+        padding: 20px;
+    }
+
+    .preview-stage {
+        min-height: 380px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a class="brand" href="index.html">
+<img src="logo.png" alt="Print Center">
+</a>
+
+<button class="menu-toggle" aria-label="Deschide meniul">☰</button>
+
+<nav class="navlinks">
+<a href="index.html">Acasă</a>
+<a href="servicii.html">Servicii</a>
+<a href="preturi.html">Prețuri</a>
+<a href="previzualizare.html" class="active">Previzualizare foto</a>
+<a href="comanda.html">Comandă online</a>
+<a href="despre.html">Despre</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<a class="nav-cta" href="https://wa.me/40749542172" target="_blank">
+◉ Scrie pe WhatsApp
+</a>
+</div>
+</header>
+
+<main>
+
+<section class="preview-section">
+
+<div class="preview-container">
+
+<div class="preview-heading">
+<span class="eyebrow">Print Center • Photo Studio</span>
+<h1>Vezi cum arată fotografia ta</h1>
+<p>
+Încarcă fotografia, alege formatul și descoperă cum va arăta
+într-o ramă înainte să o comanzi.
+</p>
+</div>
+
+<div class="preview-grid">
+
+<!-- PANOU CONFIGURARE -->
+
+<div class="preview-panel">
+
+<h2 class="panel-title">Personalizează fotografia</h2>
+
+<label class="upload-area" for="photoInput">
+<div class="upload-icon">📷</div>
+<strong>Alege fotografia ta</strong>
+<small>Click pentru a încărca o imagine de pe dispozitiv</small>
+<small style="display:block;margin-top:8px">JPG, JPEG, PNG sau WEBP</small>
+<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+</label>
+
+<div class="control-group">
+<label>Alege formatul fotografiei</label>
+
+<div class="option-buttons">
+<button class="option-btn active" id="btn10" type="button" onclick="setSize('10x15')">
+10 × 15 cm
+<small>Ramă foto standard</small>
+</button>
+
+<button class="option-btn" id="btnA4" type="button" onclick="setSize('a4')">
+A4
+<small>21 × 29,7 cm</small>
+</button>
+</div>
+</div>
+
+<div class="control-group">
+<label for="frameColor">Culoarea ramei</label>
+<select id="frameColor" onchange="setFrameColor()">
+<option value="wood">Lemn clasic</option>
+<option value="black">Negru elegant</option>
+<option value="white">Alb minimalist</option>
+<option value="gold">Auriu</option>
+</select>
+</div>
+
+<div class="control-group">
+<label for="fitMode">Încadrarea fotografiei</label>
+<select id="fitMode" onchange="setFit()">
+<option value="cover">Umple rama (poate decupa marginile)</option>
+<option value="contain">Fotografia întreagă (fără decupare)</option>
+</select>
+</div>
+
+<div class="price-box">
+<span>Preț fotografie + ramă</span>
+<strong id="price">18 lei</strong>
+</div>
+
+<a href="#" id="orderBtn" class="action-btn whatsapp-btn" target="_blank" rel="noopener">
+Comandă prin WhatsApp
+</a>
+
+<button class="action-btn remove-btn" type="button" onclick="removePhoto()">
+Șterge fotografia
+</button>
+
+<p class="hint">
+Previzualizarea este orientativă. Fotografia este procesată local în browser
+și nu este încărcată automat pe server.
+</p>
+
+</div>
+
+<!-- PREVIZUALIZARE -->
+
+<div class="preview-panel">
+
+<h2 class="panel-title">Previzualizarea ta</h2>
+
+<div class="preview-stage">
+
+<div class="photo-frame size-10x15" id="photoFrame">
+
+<div class="photo-mat">
+
+<img id="previewImage" alt="Previzualizare fotografie">
+
+<div class="photo-placeholder" id="placeholder">
+<span>🖼️</span>
+Fotografia ta va apărea aici
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="preview-info" id="previewInfo">
+Ramă foto 10 × 15 cm • Lemn clasic
+</div>
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+
+<div>
+<img class="footer-logo" src="logo.png" alt="Print Center">
+<p style="max-width:330px;color:#c0ccda">
+Printare clară, culori vii și comenzi simple.
+Încarci fișierele, alegi opțiunile, iar noi revenim cu confirmarea.
+</p>
+</div>
+
+<div>
+<div class="footer-title">Navigare</div>
+<div class="footer-links">
+<a href="servicii.html">Servicii</a>
+<a href="preturi.html">Prețuri</a>
+<a href="previzualizare.html">Previzualizare foto</a>
+<a href="comanda.html">Comandă online</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+
+<div>
+<div class="footer-title">Contact</div>
+<div class="footer-links">
+<span>Telefon: 0749 542 172</span>
+<span>Email: printcenterpaul@gmail.com</span>
+<span>Ridicare personală / curier</span>
+<a href="https://wa.me/40749542172">WhatsApp</a>
+</div>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© <span data-year></span> Print Center. Toate drepturile rezervate.</span>
+<span>Printare • Copiere • Design</span>
+</div>
+</div>
+</footer>
+
+<script src="main.js"></script>
+
+<script>
+const photoInput = document.getElementById('photoInput');
+const previewImage = document.getElementById('previewImage');
+const placeholder = document.getElementById('placeholder');
+const photoFrame = document.getElementById('photoFrame');
+
+let currentSize = '10x15';
+let currentFile = null;
+let currentUrl = null;
+
+const prices = {
+    '10x15': 18,
+    'a4': 38
+};
+
+const colorNames = {
+    wood: 'Lemn clasic',
+    black: 'Negru elegant',
+    white: 'Alb minimalist',
+    gold: 'Auriu'
+};
+
+photoInput.addEventListener('change', function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Te rugăm să alegi o imagine validă.');
+        return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        alert('Imaginea este prea mare. Alege un fișier de maximum 20 MB.');
+        this.value = '';
+        return;
+    }
+
+    currentFile = file;
+
+    if (currentUrl) {
+        URL.revokeObjectURL(currentUrl);
+    }
+
+    currentUrl = URL.createObjectURL(file);
+
+    previewImage.src = currentUrl;
+    previewImage.classList.add('visible');
+    placeholder.style.display = 'none';
+
+    updateInfo();
+});
+
+function setSize(size) {
+    currentSize = size;
+
+    photoFrame.classList.remove('size-10x15', 'size-a4');
+    photoFrame.classList.add(size === 'a4' ? 'size-a4' : 'size-10x15');
+
+    document.getElementById('btn10').classList.toggle('active', size === '10x15');
+    document.getElementById('btnA4').classList.toggle('active', size === 'a4');
+
+    updateInfo();
+}
+
+function setFrameColor() {
+    const color = document.getElementById('frameColor').value;
+
+    const colors = {
+        wood: 'linear-gradient(135deg,#60452f,#b38b5d,#705038,#493522)',
+        black: 'linear-gradient(135deg,#111,#444,#171717)',
+        white: 'linear-gradient(135deg,#eee,#fff,#ccc,#f8f8f8)',
+        gold: 'linear-gradient(135deg,#92702e,#f5d77c,#b58a36,#78561d)'
+    };
+
+    photoFrame.style.background = colors[color];
+
+    updateInfo();
+}
+
+function setFit() {
+    previewImage.style.objectFit = document.getElementById('fitMode').value;
+}
+
+function updateInfo() {
+    const color = document.getElementById('frameColor').value;
+    const format = currentSize === 'a4' ? 'A4' : '10 × 15 cm';
+    const price = prices[currentSize];
+
+    document.getElementById('price').textContent = price + ' lei';
+
+    document.getElementById('previewInfo').textContent =
+        'Ramă foto ' + format + ' • ' + colorNames[color];
+
+    const message = 'Bună! Doresc să comand o fotografie cu ramă. ' +
+        'Format: ' + format +
+        '. Tip ramă: ' + colorNames[color] +
+        '. Preț pachet: ' + price + ' lei.' +
+        (currentFile ? ' Fotografia o voi trimite în conversație.' : ' Voi trimite fotografia.');
+
+    document.getElementById('orderBtn').href =
+        'https://wa.me/40749542172?text=' + encodeURIComponent(message);
+}
+
+function removePhoto() {
+    if (currentUrl) {
+        URL.revokeObjectURL(currentUrl);
+        currentUrl = null;
+    }
+
+    currentFile = null;
+    previewImage.removeAttribute('src');
+    previewImage.classList.remove('visible');
+    placeholder.style.display = 'block';
+    photoInput.value = '';
+
+    updateInfo();
+}
+
+updateInfo();
+</script>
+
+</body>
+</html>
